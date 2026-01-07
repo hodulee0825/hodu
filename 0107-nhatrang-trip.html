@@ -1,0 +1,236 @@
+import React, { useState } from 'react';
+import {
+  Calendar,
+  MapPin,
+  Clock,
+  Plane,
+  Hotel,
+  Utensils,
+  Camera,
+  ShoppingBag,
+  Sparkles,
+  Navigation,
+  ChevronRight
+} from 'lucide-react';
+
+/**
+ * Nha Trang Travel Itinerary App
+ * Designed for mobile-first view (max-w-md)
+ * Suitable for deployment on Vercel/Netlify
+ */
+export default function App() {
+  const [activeDay, setActiveDay] = useState(0);
+
+  const travelData = {
+    title: "나트랑 4박 5일 여행",
+    dates: "2월 19일 ~ 2월 23일",
+    flights: [
+      {
+        type: "출국",
+        date: "2월 19일",
+        time: "06:15 -> 09:20",
+        airport: "인천 -> Cam Ranh (CXR)",
+        address: "Nguyễn Tất Thành, Cam Nghĩa, Cam Ranh, Khánh Hòa"
+      },
+      {
+        type: "귀국",
+        date: "2월 23일",
+        time: "21:50 -> 04:25(+1)",
+        airport: "Cam Ranh (CXR) -> 인천",
+        address: "Nguyễn Tất Thành, Cam Nghĩa, Cam Ranh, Khánh Hòa"
+      }
+    ],
+    schedule: [
+      {
+        day: "Day 1",
+        date: "2월 19일 (목)",
+        theme: "도착 & 시내 탐방",
+        items: [
+          { type: 'hotel', name: 'Hyatt Regency Nha Trang', time: '오전', address: '44 Trần Phú, Lộc Thọ, Nha Trang', icon: <Hotel size={18} /> },
+          { type: 'food', name: 'Madam Queen Restaurant', time: '점심', address: '2 Tôn Đản, Lộc Thọ, Nha Trang', icon: <Utensils size={18} /> },
+          { type: 'tour', name: '롱선사 (Chùa Long Sơn)', time: '오후', address: '22 Đ. 23 Tháng 10, Phương Sài', note: '좌불상 오토바이 이동 가능, 와불상 발가락 소원', icon: <Camera size={18} /> },
+          { type: 'tour', name: '마운틴 교회 (Mountain Church)', time: '오후', address: '01 Thái Nguyên, Tân Tiến', icon: <Camera size={18} /> },
+          { type: 'food', name: '응온 갤러리 (Ngon Gallery)', time: '저녁', address: '62 Trần Phú, Lộc Thọ (Citadines 1층)', icon: <Utensils size={18} /> },
+          { type: 'shop', name: '나트랑 야시장', time: '밤', address: 'Trần Phú, Lộc Thọ', note: '베트남 티셔츠 쇼핑', icon: <ShoppingBag size={18} /> },
+          { type: 'spa', name: '오로라 스파 (Aurora Spa)', time: '밤', address: '24 Nguyễn Thiện Thuật, Tân Tiến', icon: <Sparkles size={18} /> }
+        ]
+      },
+      {
+        day: "Day 2",
+        date: "2월 20일 (금)",
+        theme: "휴식 & 문화유산",
+        items: [
+          { type: 'tour', name: '포나가르 참파 사원', time: '오전', address: 'Vĩnh Phước, Hai Tháng Tư', note: '⚠️ 복장 규정: 민소매/짧은 하의 금지', icon: <Camera size={18} /> },
+          { type: 'spa', name: '호텔 인근 네일샵', time: '오후', address: '호텔 도보 5~10분 거리', icon: <Sparkles size={18} /> },
+          { type: 'hotel', name: '자유 시간 및 휴식', time: '오후', address: 'Hyatt Regency', icon: <Hotel size={18} /> }
+        ]
+      },
+      {
+        day: "Day 3",
+        date: "2월 21일 (토)",
+        theme: "판랑 사막 투어",
+        items: [
+          { type: 'tour', name: '판랑 사막 선라이즈 지프투어', time: '01:00 - 13:00', address: 'Phan Rang–Tháp Chàm, Ninh Thuận', note: '새벽 일찍 출발하는 단독 투어', icon: <Navigation size={18} /> },
+          { type: 'hotel', name: '투어 후 휴식', time: '오후', address: '호텔 복귀', icon: <Hotel size={18} /> }
+        ]
+      },
+      {
+        day: "Day 4",
+        date: "2월 22일 (일)",
+        theme: "바다 호핑투어",
+        items: [
+          { type: 'tour', name: '나트랑 호핑투어', time: '오전-오후', address: 'Cầu Đá Port, Vĩnh Nguyên', note: '현지 투어사 지정 항구 이용', icon: <Navigation size={18} /> },
+          { type: 'food', name: '자유 석식', time: '저녁', address: '시내 맛집 탐방', icon: <Utensils size={18} /> }
+        ]
+      },
+      {
+        day: "Day 5",
+        date: "2월 23일 (월)",
+        theme: "마지막 쇼핑 & 귀국",
+        items: [
+          { type: 'shop', name: '담시장 (Dam Market)', time: '오전', address: 'Bến Chợ, Vạn Thạnh', note: '기념품 및 특산물 쇼핑', icon: <ShoppingBag size={18} /> },
+          { type: 'tour', name: '시내 자유 일정', time: '오후', address: '나트랑 시내', icon: <Camera size={18} /> },
+          { type: 'plane', name: '공항 이동 및 출국', time: '17:30', address: '호텔에서 공항으로 출발', note: '21:50 비행기 탑승 준비', icon: <Plane size={18} /> }
+        ]
+      }
+    ]
+  };
+
+  const getIconBg = (type) => {
+    switch (type) {
+      case 'food': return 'bg-orange-100 text-orange-600';
+      case 'tour': return 'bg-blue-100 text-blue-600';
+      case 'hotel': return 'bg-teal-100 text-teal-600';
+      case 'shop': return 'bg-pink-100 text-pink-600';
+      case 'spa': return 'bg-purple-100 text-purple-600';
+      case 'plane': return 'bg-indigo-100 text-indigo-600';
+      default: return 'bg-gray-100 text-gray-600';
+    }
+  };
+
+  return (
+    <div className="max-w-md mx-auto bg-slate-50 min-h-screen pb-10 font-sans shadow-xl border-x border-gray-100">
+      {/* Header Section */}
+      <header className="bg-teal-600 text-white p-6 rounded-b-[2rem] shadow-lg">
+        <div className="flex justify-between items-start mb-4">
+          <div>
+            <h1 className="text-2xl font-bold flex items-center gap-2">
+              🌴 {travelData.title}
+            </h1>
+            <p className="text-teal-100 opacity-90 flex items-center gap-1 mt-1 text-sm font-medium">
+              <Calendar size={14} /> {travelData.dates}
+            </p>
+          </div>
+          <div className="bg-white/20 p-2 rounded-full backdrop-blur-sm shadow-inner">
+            <Plane size={24} />
+          </div>
+        </div>
+       
+        {/* Flight Information Grid */}
+        <div className="grid grid-cols-2 gap-3 mt-4">
+          {travelData.flights.map((f, i) => (
+            <div key={i} className="bg-white/10 border border-white/20 rounded-xl p-3 text-xs backdrop-blur-sm">
+              <p className="font-bold mb-1 flex items-center gap-1">
+                {i === 0 ? '🛫 출국' : '🛬 귀국'}
+              </p>
+              <p className="font-semibold">{f.time}</p>
+              <p className="opacity-70 truncate">{f.airport}</p>
+            </div>
+          ))}
+        </div>
+      </header>
+
+      {/* Date Navigation Bar */}
+      <nav className="flex overflow-x-auto gap-3 px-4 py-6 no-scrollbar sticky top-0 bg-slate-50/80 backdrop-blur-md z-20">
+        {travelData.schedule.map((item, index) => (
+          <button
+            key={index}
+            onClick={() => setActiveDay(index)}
+            className={`flex-shrink-0 px-5 py-3 rounded-2xl transition-all duration-300 ${
+              activeDay === index
+              ? 'bg-teal-600 text-white shadow-lg scale-105'
+              : 'bg-white text-gray-500 border border-gray-200 hover:border-teal-300'
+            }`}
+          >
+            <div className="text-[10px] uppercase font-bold tracking-wider mb-0.5">{item.day}</div>
+            <div className="text-sm font-bold">{item.date.split(' ')[1]}</div>
+          </button>
+        ))}
+      </nav>
+
+      {/* Main Schedule Content */}
+      <main className="px-4">
+        <div className="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 mb-4">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="h-10 w-10 bg-teal-50 text-teal-600 rounded-full flex items-center justify-center shadow-inner">
+              <Navigation size={20} />
+            </div>
+            <div>
+              <h2 className="text-lg font-bold text-gray-800">{travelData.schedule[activeDay].date}</h2>
+              <p className="text-sm text-gray-500 font-medium">{travelData.schedule[activeDay].theme}</p>
+            </div>
+          </div>
+
+          {/* Timeline View */}
+          <div className="space-y-6 relative before:content-[''] before:absolute before:left-[19px] before:top-2 before:bottom-2 before:w-[2px] before:bg-slate-100">
+            {travelData.schedule[activeDay].items.map((item, idx) => (
+              <div key={idx} className="relative flex gap-4 animate-in fade-in slide-in-from-left-2 duration-300">
+                {/* Status Dot / Icon */}
+                <div className={`relative z-10 h-10 w-10 flex-shrink-0 rounded-full flex items-center justify-center border-4 border-white shadow-sm transition-transform hover:scale-110 ${getIconBg(item.type)}`}>
+                  {item.icon}
+                </div>
+               
+                {/* Event Details */}
+                <div className="flex-grow pt-0.5 pb-2">
+                  <div className="flex justify-between items-start mb-1">
+                    <span className="text-[10px] font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full uppercase tracking-tighter">
+                      {item.time}
+                    </span>
+                  </div>
+                  <h3 className="font-bold text-gray-800 text-[15px] leading-tight mb-1">{item.name}</h3>
+                 
+                  {item.note && (
+                    <div className="text-[11px] text-rose-600 mt-1.5 font-medium bg-rose-50/50 p-2 rounded-xl border border-rose-100 leading-relaxed">
+                      {item.note}
+                    </div>
+                  )}
+                 
+                  <div className="mt-2.5 flex items-start gap-1.5 text-gray-400 group">
+                    <MapPin size={13} className="mt-0.5 flex-shrink-0 group-hover:text-teal-500 transition-colors" />
+                    <p className="text-[11px] leading-relaxed text-gray-500 group-hover:text-gray-700 transition-colors pr-2">
+                      {item.address}
+                    </p>
+                  </div>
+                </div>
+               
+                <div className="self-center opacity-20">
+                  <ChevronRight size={18} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Airport Alert for last day */}
+        {activeDay === 4 && (
+          <div className="p-4 bg-amber-50 border border-amber-200 rounded-2xl flex gap-3 items-center shadow-sm animate-bounce-short">
+            <div className="bg-amber-100 p-2.5 rounded-xl text-amber-600 shadow-inner">
+              <Clock size={20} />
+            </div>
+            <div>
+              <p className="text-xs font-bold text-amber-900">공항 이동 체크</p>
+              <p className="text-[11px] text-amber-700 font-medium">17:30~18:00 사이 호텔 체크아웃 및 이동 권장</p>
+            </div>
+          </div>
+        )}
+      </main>
+
+      {/* Footer Branding */}
+      <footer className="mt-8 text-center px-6">
+        <p className="text-[10px] text-gray-300 font-bold uppercase tracking-[0.2em]">
+          Safe & Happy Travels in Nha Trang
+        </p>
+      </footer>
+    </div>
+  );
+}
